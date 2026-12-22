@@ -1,0 +1,6 @@
+﻿node_modules/
+.tmp-*
+.e2e/
+*.log
+.DS_Store
+Thumbs.db
