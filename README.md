@@ -8,6 +8,16 @@
 
 ![首页](docs/screenshots/home.png)
 
+## 在线体验（GitHub Pages）
+
+推送到 `main` 后，`.github/workflows/pages.yml` 会自动把静态站点发布到 GitHub Pages：
+
+**https://jxust-cgs.github.io/Stock-Market-101/**
+
+- 仓库 Settings → Pages → Build and deployment 的 Source 需为 **GitHub Actions**（工作流里的 `configure-pages` 会尝试自动开启；若仓库策略不允许，请手动切换一次）。
+- 页面资源全部使用相对路径，可直接在仓库子路径下运行；进度存在浏览器的 `localStorage`（按站点源隔离），不需要任何后端。
+- 首次发布后可在仓库 Actions 页查看 `Deploy to GitHub Pages` 运行结果；重新执行可在 Actions 里手动 `Run workflow`，或在本地修改后 push 到 `main`。
+
 ## 快速开始
 
 需要 Node.js ≥ 18（实测 v24.13.0），不需要安装任何依赖。

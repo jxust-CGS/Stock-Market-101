@@ -76,7 +76,8 @@ studyPlan/
 
 `content/badges.js → cards.js → questions.js → mini-theaters.js → story.js →（各 content/levels/<id>.js）→ content/index.js → src/core/{util,streak,grading,wrongbook,badges,engine}.js → src/store/progress-store.js → src/ui/{illustrations,sound,speech,app}.js`
 
-- 新关卡包接入浏览器必须两步：文件放 `content/levels/<id>.js` + `public/index.html` 里在 `content/index.js` 之前加 `<script src="/content/levels/<id>.js"></script>`。缺标签会被 `tests/packs.test.js` 抓到。
+- 新关卡包接入浏览器必须两步：文件放 `content/levels/<id>.js` + `public/index.html` 里在 `content/index.js` 之前加 `<script src="content/levels/<id>.js"></script>`。缺标签会被 `tests/packs.test.js` 抓到。
+- 所有资源引用必须用**相对路径**（不以 `/` 开头）：GitHub Pages 部署在 `/Stock-Market-101/` 子路径下，根绝对路径会 404；`tests/packs.test.js` 有对应断言。`tools/e2e.mjs` 本地仍按根路径访问（服务端把 `/css/` 映射到 `public/css/`）。
 - Node 侧只需 `require('../content/index.js')`；它扫描 `content/levels/*.js` 并合并。
 - 内容全局名：`VILLAGE_CARDS / VILLAGE_QUESTIONS / VILLAGE_BADGES / VILLAGE_MINI_THEATERS / VILLAGE_LEVELS / VILLAGE_FUTURE / VILLAGE_BRANCHES / VILLAGE_CONTENT`；关包全局名 `VILLAGE_LEVEL_PACK_LEVEL3 / _LEVEL4 / _LEVEL5 / _FINALE`。
 

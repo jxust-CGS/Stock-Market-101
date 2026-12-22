@@ -67,9 +67,9 @@ test('HTTP：GET / 返回首页 HTML 且带脚本与样式', async () => {
     assert.equal(res.headers['x-content-type-options'], 'nosniff');
     assert.equal(res.headers['cache-control'], 'no-cache');
     assert.match(res.body, /股市新手村/);
-    assert.match(res.body, /\/css\/app\.css/);
-    assert.match(res.body, /\/content\/story\.js/);
-    assert.match(res.body, /\/src\/ui\/app\.js/);
+    assert.match(res.body, /href="css\/app\.css"/);
+    assert.match(res.body, /src="content\/story\.js"/);
+    assert.match(res.body, /src="src\/ui\/app\.js"/);
   } finally {
     await new Promise((r) => server.close(r));
   }

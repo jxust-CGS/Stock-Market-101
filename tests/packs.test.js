@@ -34,7 +34,7 @@ test('关卡包：已合并进主线并出现在 index.html 脚本中', () => {
   for (const pack of packs) {
     const id = pack.level.id;
     assert.ok(levelIds.has(id), `content/index.js 未把 ${id} 合并进 story.levels`);
-    assert.ok(html.includes('/content/levels/' + id + '.js'), `public/index.html 缺少 ${id} 的脚本标签`);
+    assert.ok(html.includes('src="content/levels/' + id + '.js"'), `public/index.html 缺少 ${id} 的脚本标签`);
   }
   // 已开放关卡不再留在 future 预览里
   const openIds = new Set(story.levels.map((l) => l.id));
@@ -45,4 +45,11 @@ test('关卡包：卡片/题库/勋章合并后不重复', () => {
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, '合并后的知识卡 id 有重复');
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length, '合并后的题 id 有重复');
   assert.equal(new Set(badges.map((b) => b.id)).size, badges.length, '合并后的勋章 id 有重复');
+});
+
+test('index.html：资源引用为相对路径（兼容 GitHub Pages 子路径）', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert.ok(!/(?:src|href)\s*=\s*["']\/(?!\/)/.test(html), 'index.html 不应出现以 / 开头的根绝对资源路径');
+  assert.ok(html.includes('href="css/app.css"'), '应使用相对路径引用样式');
+  assert.ok(html.includes('src="src/ui/app.js"'), '应使用相对路径引用脚本');
 });
