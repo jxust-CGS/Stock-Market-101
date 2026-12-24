@@ -92,7 +92,7 @@ studyPlan/
   optional: { <levelId>: { reviewDone, practiceDone, practiceAnswered:{}, quizDone, quizBest, quizLast, quizAttempts, quizAnswered? } },
   wrongBook: { items: { questionId: {questionId,wrongCount,reviewCount,addedAt,lastWrongAt,mastered,masteredAt,nextReviewAt} } },
   daily: { lastDate, miniTheaterId, doneToday, choice },
-  settings: { sound: true, storySpeed: 2, storyVoice: true },
+  settings: { sound: true, storySpeed: 2, storyVoice: true, unlockAll: false },
   stats: { choicesAnswered, cardsUnlocked, dailyTheaters, wrongAnswers, reviewsDone, … }
 }
 ```

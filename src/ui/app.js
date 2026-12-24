@@ -128,6 +128,7 @@
   }
 
   function levelUnlocked(level) {
+    if (app.progress && app.progress.settings && app.progress.settings.unlockAll === true) return true;
     var list = sortedLevels();
     for (var i = 0; i < list.length; i++) {
       if (list[i].order < level.order && !isLevelCompleted(list[i].id)) return false;
@@ -458,6 +459,15 @@
     render({ keepScroll: true, storyMode: hasPlayer ? 'replay' : 'auto' });
   }
 
+  function handleToggleUnlockAll() {
+    var next = !(app.progress.settings.unlockAll === true);
+    app.progress.settings.unlockAll = next;
+    save();
+    playSound('click');
+    toast(next ? '已开放所有关卡' : '已恢复按顺序解锁', 'info');
+    render({ keepScroll: true });
+  }
+
   /* ---------------- 勋章弹窗 / 通用弹窗 ---------------- */
 
   function queueBadges(list) {
@@ -696,6 +706,7 @@
     var xpInfo = Engine.getXpInfo(p);
     var levels = sortedLevels();
     var firstOpen = firstIncompleteLevel();
+    var unlockAll = !!(p.settings && p.settings.unlockAll === true);
     var knowledgeCount = 0;
     for (var k in p.knowledge) if (Object.prototype.hasOwnProperty.call(p.knowledge, k) && CARD_BY_ID[k]) knowledgeCount += 1;
     var earnedCount = BadgesCore.earnedCount(p);
@@ -782,7 +793,7 @@
     for (var i = 0; i < levels.length; i++) {
       var level = levels[i];
       var completed = isLevelCompleted(level.id);
-      var current = !completed && level === firstOpen;
+      var current = !completed && (level === firstOpen || unlockAll);
       var locked = !completed && !current;
       var cls = completed ? 'completed' : (current ? 'current' : 'locked');
       var badge = BADGE_BY_ID[level.badgeId];
@@ -2112,6 +2123,7 @@
     var soundOn = p.settings.sound !== false;
     var speechOk = speechSupported();
     var voiceOn = p.settings.storyVoice !== false;
+    var unlockAllOn = p.settings.unlockAll === true;
     var activeCount = WrongBook.activeCount(p.wrongBook);
     var masteredCount = WrongBook.masteredCount(p.wrongBook);
     return '<div class="page">' +
@@ -2133,6 +2145,10 @@
         '<div class="setting-row">' +
           '<div><h3>播放速度</h3><p>剧情与每日小剧场的画面节奏与语音语速，共 5 档；调整后全局生效，并记住上次选择。</p></div>' +
           speedControlsHtml() +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<div><h3>开放所有关卡</h3><p>打开后，主线六关与终局《时间机器》都可以直接进入，不必按顺序通关；关闭后恢复按顺序解锁。已获得的成长值、勋章与学习进度不受影响。</p></div>' +
+          '<button class="switch" type="button" role="switch" aria-checked="' + (unlockAllOn ? 'true' : 'false') + '" aria-label="开放所有关卡开关" data-action="toggle-unlock-all"></button>' +
         '</div>' +
         '<div class="setting-row">' +
           '<div><h3>存档</h3><p>进度保存在浏览器 localStorage。换浏览器、使用无痕模式或清除站点数据后，进度不会保留。</p></div>' +
@@ -2641,6 +2657,9 @@
         break;
       case 'toggle-story-voice':
         handleToggleStoryVoice();
+        break;
+      case 'toggle-unlock-all':
+        handleToggleUnlockAll();
         break;
       case 'reset-progress':
         openResetModal();

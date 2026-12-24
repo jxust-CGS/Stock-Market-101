@@ -106,6 +106,7 @@
     if (typeof p.settings.sound !== 'boolean') p.settings.sound = true;
     if (!Number.isInteger(p.settings.storySpeed) || p.settings.storySpeed < 0 || p.settings.storySpeed > 4) p.settings.storySpeed = 2;
     if (typeof p.settings.storyVoice !== 'boolean') p.settings.storyVoice = true;
+    if (typeof p.settings.unlockAll !== 'boolean') p.settings.unlockAll = false;
 
     if (!p.stats || typeof p.stats !== 'object' || Array.isArray(p.stats)) p.stats = {};
     if (!Number.isInteger(p.stats.choicesAnswered) || p.stats.choicesAnswered < 0) p.stats.choicesAnswered = 0;

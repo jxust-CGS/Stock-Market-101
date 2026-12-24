@@ -294,7 +294,7 @@ Progress
   optional: { [levelId]: { reviewed: bool, practiced: bool, tested: bool, quizScore } },
   wrongBook: { [questionId]: { wrongCount, lastWrongAt, nextReviewAt, mastered } },
   daily: { lastDate, doneToday, miniTheaterId },
-  settings: { sound, storySpeed, storyVoice } }
+  settings: { sound, storySpeed, storyVoice, unlockAll } }
 
 Level
 { id, order, title, goal, badgeId,
@@ -428,7 +428,7 @@ Question { id, type, prompt, options, answer, explain, tags, difficulty }
   4. ✅ 错题本只来自自选练习 / 测试；复习答对可标记掌握
   5. ✅ 勋章条件达成即时颁发并弹窗展示
   6. ✅ 连续学习跨天 / 断签 / 补签有单测
-  7. ✅ 11 个测试文件 90 条用例全部通过
+  7. ✅ 11 个测试文件 92 条用例全部通过
   8. ✅ 390×844 手机视口无横向溢出
   9. ✅ 页面页脚固定展示教育用途声明
   10. ✅ 音效可一键关闭
@@ -444,4 +444,5 @@ Question { id, type, prompt, options, answer, explain, tags, difficulty }
 - 2026-12-21 扩展第 2 关（按用户选择“开发第 2 关”）：新增 12 幕故事（`l2-1`～`l2-11` + 探索 `l2-explore`）、8 次抉择（`l2-2`～`l2-9`）、行情图找茬地图（`chartMap` 插画，7 个热点：红与绿 / 实体与影线 / 成交量 / 分时图 / 均线 / 盘口五档 / 支撑与阻力）、8 张知识卡（`k2-kline / color / volume / intraday / ma / depth / support / trap`）、7 道练习（`q2-p1`～`q2-p7`）与 5 道测试（`q2-q1`～`q2-q5`）、第 5 枚勋章「读图入门」（`badge-chart`）；`story.js` 的 `future` 移除第 2 关占位（保留第 3 关及以后与 5 条支线），首页 / 通关页 / 总结幕文案、插画图标（`candle` 等）、`chartMap` 与知识图鉴 / 勋章配置同步；内容测试与勋章 / 引擎测试同步（测试总数 70 → 73），README 与 `docs/screenshots/` 同步（新增 `level2-story.png`、`level2-explore.png`、`level2-complete.png`）。
 - 2026-12-22 扩展第 3–5 关（按用户确认“完成后续所有关卡”先做第 3–5 关）：新增 3 个单关内容包 `content/levels/level3.js`（《三份账本》12 场景、8 卡、7 练习 / 5 测试、7 热点探索地图 `ledgerMap`、勋章「账本侦探」`badge-ledger`）、`level4.js`（《按下买入键》14 场景含 2 个 `order` 模拟下单场景、8 卡、7 练习 / 5 测试、勋章「下单有度」`badge-order`）、`level5.js`（《股灾那一夜》13 场景、9 抉择、8 卡、8 练习 / 5 测试、勋章「情绪掌舵」`badge-calm`）；引擎新增 `validateOrder / submitOrder`（委托类型、价格、板块申报数量、涨跌停范围、资金与预算校验）并新增 `tests/order.test.js`；界面新增模拟下单表单、`ledgerMap` 插画、新勋章配色与文案；`content/index.js` 自动合并关卡包与基础内容；测试 11 个文件 89 条用例全部通过；第 3/4/5 关 CDP 真实浏览器走查均 0 失败、0 控制台报错；docs 新增 `CONTENT_SPEC.md`、`FACTS.md`、`research/`、`tools/check-pack.js`、`tools/e2e.mjs`；README 与 `docs/screenshots/` 同步（新增 `level3-explore.png`、`level4-order.png`、`level5-choice.png`）。事实口径见 `docs/research/facts-baseline.md`。
 - 2026-12-22 扩展终局《时间机器》（按用户确认“完成后续所有关卡”完成终局）：新增单关内容包 `content/levels/finale.js`（14 场景：6 幕故事 + 8 次抉择、8 张知识卡 `k6-*`、7 练习 / 5 测试、勋章「时间旅人」`badge-timeline`）；情境基于沪深 300（000300）2020-01-02 至 2020-04-30 真实日收盘点位回放（来源 `docs/research/finale-history-candidate.json`），决策后才揭示后续走势；引擎新增 `disciplineScore`（best +2 / ok +1 / risky +0，满分 16）并加单测，通关页展示纪律分结算卡片；首页 / 通关页 / 总结幕 / 设置文案与 `badge-tone` 配色同步，未来占位清空后改为固定“后续支线（筹备中）”区块；`index.html` 引入 `finale.js`；测试 11 个文件 90 条用例全部通过；终局 CDP 走查（`tools/e2e.mjs --level finale`）0 失败、0 控制台报错；README、DEV_MAP、`docs/screenshots/` 同步（新增 `finale-story.png`、`finale-complete.png`，刷新 `home.png`）。
-- 验证方式：`node tests/<file>.test.js`（11 个文件 90 条用例）+ Chrome 159 headless CDP 桌面 1280×900 / 手机 390×844 全流程走查（0 控制台报错）+ 场景动画与语音专项走查（模拟 speechSynthesis 校验送入文本 / 语速 / 音高 / 语音、自动播放、重播取消、2× 语速、关闭语音定时播完、`onerror` 回退、每日小剧场与设置页开关）+ 第 2 关专项走查（20 项检查：12 幕 / 8 抉择 / 7 热点找茬、通关后成长值 370、知识卡 20 张、勋章 `badge-chart / badge-clear-mind / badge-map`、总结幕三入口、首页 3 关列表与下一关预告、勋章墙 5 枚、手机无横向溢出，0 控制台报错）+ 第 3–5 关专项走查（`tools/e2e.mjs --level levelN`，主线 / 通关 / 总结幕复盘 / 练习 / 测试 / 错题本 / 每日小剧场 / 手机视口；第 4 关含模拟下单非法提交与合法提交；均 0 失败 0 报错）+ 终局专项走查（`tools/e2e.mjs --level finale`，14 幕、纪律分 16 / 16、成长值 1126、知识卡 53、勋章 7 枚含 `badge-timeline`、0 失败 0 报错）；证据截图见 `docs/screenshots/`。真实发声未人工试听，取决于浏览器 / 系统中文语音包。
+- 2026-12-24 新增设置项「开放所有关卡」（按用户要求“在设置中允许设置，开放所有关卡”）：`settings.unlockAll` 默认 false，`ensureProgress()` 对非布尔值归一化为 false；设置页新增开关（`data-action="toggle-unlock-all"`），开启后首页所有未通关关卡显示为可进入并可直接进入任意主线关卡与终局，跳过顺序解锁限制；关闭后恢复按顺序解锁（已获得的成长值、勋章与学习进度不受影响）。新增引擎单测（测试总数 90 → 92），Chrome 159 headless CDP 8 项检查通过（含开关写入存档、开启后 7 关可直达终局、关闭后恢复锁定，0 控制台报错）。
+- 验证方式：`node tests/<file>.test.js`（11 个文件 92 条用例）+ Chrome 159 headless CDP 桌面 1280×900 / 手机 390×844 全流程走查（0 控制台报错）+ 场景动画与语音专项走查（模拟 speechSynthesis 校验送入文本 / 语速 / 音高 / 语音、自动播放、重播取消、2× 语速、关闭语音定时播完、`onerror` 回退、每日小剧场与设置页开关）+ 第 2 关专项走查（20 项检查：12 幕 / 8 抉择 / 7 热点找茬、通关后成长值 370、知识卡 20 张、勋章 `badge-chart / badge-clear-mind / badge-map`、总结幕三入口、首页 3 关列表与下一关预告、勋章墙 5 枚、手机无横向溢出，0 控制台报错）+ 第 3–5 关专项走查（`tools/e2e.mjs --level levelN`，主线 / 通关 / 总结幕复盘 / 练习 / 测试 / 错题本 / 每日小剧场 / 手机视口；第 4 关含模拟下单非法提交与合法提交；均 0 失败 0 报错）+ 终局专项走查（`tools/e2e.mjs --level finale`，14 幕、纪律分 16 / 16、成长值 1126、知识卡 53、勋章 7 枚含 `badge-timeline`、0 失败 0 报错）+ 开放所有关卡开关走查（8 项检查，0 报错）；证据截图见 `docs/screenshots/`。真实发声未人工试听，取决于浏览器 / 系统中文语音包。

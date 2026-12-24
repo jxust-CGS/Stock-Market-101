@@ -60,6 +60,7 @@ test('新进度：结构完整，初始为 0 经验与村民段位', () => {
   assert.equal(p.settings.sound, true);
   assert.equal(p.settings.storySpeed, 2);
   assert.equal(p.settings.storyVoice, true);
+  assert.equal(p.settings.unlockAll, false);
   assert.equal(Engine.getXpInfo(p).rank.name, '村民');
   assert.equal(Engine.getXpInfo(p).nextRank.name, '学徒');
   assert.equal(Engine.getXpInfo(p).toNext, 100);
@@ -88,6 +89,19 @@ test('对话语音播报：默认开启，非布尔值归一化为 true', () => 
     p.settings.storyVoice = bad;
     Engine.ensureProgress(p, day(2026, 12, 17));
     assert.equal(p.settings.storyVoice, true);
+  }
+});
+
+test('开放所有关卡：默认关闭，布尔值原样保留，非布尔值归一化为 false', () => {
+  const p = Engine.defaultProgress(day(2026, 12, 17));
+  assert.equal(p.settings.unlockAll, false);
+  p.settings.unlockAll = true;
+  assert.equal(Engine.ensureProgress(p, day(2026, 12, 17)).settings.unlockAll, true);
+  const badValues = ['true', 1, 0, null, undefined];
+  for (const bad of badValues) {
+    p.settings.unlockAll = bad;
+    Engine.ensureProgress(p, day(2026, 12, 17));
+    assert.equal(p.settings.unlockAll, false);
   }
 });
 
